@@ -53,6 +53,26 @@ class BinarySearchTree {
       if (value < node.value)  return traverse(node.left);
       if (value > node.value) return traverse(node.right);
     }
+    
+    return traverse(this.root);
+  }
+  insert(value) {
+    if (typeof value !== 'number') return;
+
+    function traverse(node) {
+      if (!node) return;
+      if (value === node.value) return;
+      if ((value < node.value) && (!node.left)) {
+        node.left = new Node(value);
+        return;
+      };
+      if ((value > node.value) && !node.right) {
+        node.right = new Node(value);
+        return;
+      };
+      if (value < node.value) return traverse(node.left);
+      if (value > node.value) return traverse(node.right);
+    }
 
     return traverse(this.root);
   }
