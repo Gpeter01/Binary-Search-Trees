@@ -33,4 +33,16 @@ class BinarySearchTree {
 
     return recursiveTreeCreation(sortedArray, start, end);
   }
+  print() {
+    console.log('');
+    function prettyPrint(node, prefix = '', isLeft = true) {
+      if (!node) return;
+      
+      prettyPrint(node.right, `${prefix}${isLeft ? '│   ' : '    '}`, false);
+      console.log(`${prefix}${isLeft ? '└── ' : '┌── '}${node.value}`);
+      prettyPrint(node.left, `${prefix}${isLeft ? '    ' : '│   '}`, true);
+    }
+
+    return prettyPrint(this.root);
+  }
 }
