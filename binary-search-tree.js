@@ -34,7 +34,6 @@ class BinarySearchTree {
     return recursiveTreeCreation(sortedArray, start, end);
   }
   print() {
-    console.log('');
     function prettyPrint(node, prefix = '', isLeft = true) {
       if (!node) return;
       
@@ -44,5 +43,17 @@ class BinarySearchTree {
     }
 
     return prettyPrint(this.root);
+  }
+  includes(value) {
+    if (typeof value !== 'number') return false;
+
+    function traverse(node) {
+      if (!node) return false;
+      if (value === node.value) return true;
+      if (value < node.value)  return traverse(node.left);
+      if (value > node.value) return traverse(node.right);
+    }
+
+    return traverse(this.root);
   }
 }
