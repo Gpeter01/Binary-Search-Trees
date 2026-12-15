@@ -59,21 +59,87 @@ class BinarySearchTree {
   insert(value) {
     if (typeof value !== 'number') return;
 
+    if (!this.root) {
+      this.root = new Node(value);
+      return;
+    }
+
     function traverse(node) {
       if (!node) return;
       if (value === node.value) return;
-      if ((value < node.value) && (!node.left)) {
+      if ((value < node.value) && !node.left) {
         node.left = new Node(value);
         return;
       };
       if ((value > node.value) && !node.right) {
         node.right = new Node(value);
         return;
-      };
+      }; 
       if (value < node.value) return traverse(node.left);
       if (value > node.value) return traverse(node.right);
     }
-
+    
     return traverse(this.root);
+  }
+  deleteItem(value) {
+    if (typeof value !== 'number') return;
+    
+    const insertNode = (node, item) => {
+      if (!node) return;
+      if ((item.value < node.value) && !node.left) {
+        node.left = item;
+        return;
+      }
+      if ((item.value > node.value) && !node.right) {
+        node.right = item;
+        return;
+      }
+      if (item.value < node.value) return insertNode(node.left, item);
+      if (item. value > node.value) return insertNode(node.right, item);
+    }
+
+    if (!this.root) return;
+    if (this.root.value === value) {
+      const item = this.root;
+      if (item.right && !item.left) this.root = item.right;
+      if (!item.right && item.left) this.root = item.left;
+      if (!item.right && !item.left) this.root = null;
+      if (item.right && item.left) {
+        this.root = item.right;
+        insertNode(this.root, item.left)
+      }
+      return;
+    }
+
+    let currentNode = this.root;
+    while (currentNode) {
+      if ((value > currentNode.value) && (value === currentNode.right?.value)) {
+        const item = currentNode.right;
+        if (item.right && !item.left) currentNode.right = item.right;
+        if (!item.right && item.left) currentNode.right = item.left;
+        if (!item.right && !item.left) currentNode.right = null;
+        if (item.right && item.left) {
+          currentNode.right = item.right;
+          insertNode(this.root, item.left);
+        }
+        return;
+      }
+      if ((value < currentNode.value) && (value === currentNode.left?.value)) {
+        const item = currentNode.left;
+        if (item.right && !item.left) currentNode.left = item.right;
+        if (!item.right && item.left) currentNode.left = item.left;
+        if (!item.right && !item.left) currentNode.left = null;
+        if (item.right && item.left) {
+          currentNode.left = item.right;
+          insertNode(this.root, item.left);
+        }
+        return;
+      }
+      if (value < currentNode.value) {
+        currentNode = currentNode.left;
+      } else {
+        currentNode = currentNode.right;
+      }
+    }
   }
 }
