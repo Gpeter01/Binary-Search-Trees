@@ -145,18 +145,30 @@ class BinarySearchTree {
   }
   levelOrderForEach(callback) {
     if (typeof callback !== 'function') throw new Error('A callback is required');
-
+    
     const queue = new LinkedList();
     let node = this.root;
-
+    
     while (node) {
       // Execute the callback
       callback(node.value);
-
+      
       if (node.left) queue.append(node.left.value, node.left.right, node.left.left);
       if (node.right) queue.append(node.right.value, node.right.right, node.right.left);
-
+      
       node = queue.pop();
     }
+  }
+  preOrderForEach(callback) {
+    if (typeof callback !== 'function') throw new Error('A callback is required');
+    
+    function traverse(node) {
+      if (!node) return;
+      callback(node.value);
+      traverse(node.left)
+      traverse(node.right)
+    }
+
+    return traverse(this.root);
   }
 }
