@@ -195,4 +195,27 @@ class BinarySearchTree {
   
     return traverse(this.root);
   }
+  height(value) {
+    if (typeof value !== 'number') return undefined;
+
+    const max = (firstNum, secondNum) => {
+      if (firstNum > secondNum) {
+        return firstNum;
+      } else return secondNum;
+    }
+
+    const getHeight = (node) => {
+      if (!node) return -1;
+      return 1 + max(getHeight(node.right), getHeight(node.left));
+    }
+
+    function traverse(node) {
+      if (!node) return undefined;
+      if (value === node.value) return getHeight(node);
+      if (value < node.value)  return traverse(node.left);
+      if (value > node.value) return traverse(node.right);
+    }
+    
+    return traverse(this.root);
+  }
 }
