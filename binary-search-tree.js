@@ -258,4 +258,9 @@ class BinarySearchTree {
 
     return traverse(this.root);
   }
+  reBalance() {
+    const arr = [];
+    this.levelOrderForEach((val) => arr.push(val));
+    this.root = this.buildTree(arr);
+  }
 }
