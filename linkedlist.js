@@ -27,10 +27,10 @@ class LinkedList {
     this.#listSize++;
   }
   pop() {
-    if (!this.#firstNode) this.#lastNode = null;
     if (!this.#firstNode) return undefined;
     let currentNode;
     [currentNode, this.#firstNode] = [this.#firstNode, this.#firstNode.next];
+    if (!this.#firstNode) this.#lastNode = null;
     this.#listSize--;
     return currentNode;
   }
