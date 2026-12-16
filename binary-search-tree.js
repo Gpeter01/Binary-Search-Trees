@@ -183,4 +183,16 @@ class BinarySearchTree {
   
     return traverse(this.root);
   }
+  postOrderForEach(callback) {
+    if (typeof callback !== 'function') throw new Error('A callback is required');
+    
+    function traverse(node) {
+      if (!node) return;
+      traverse(node.left);
+      traverse(node.right);
+      callback(node.value);
+    }
+  
+    return traverse(this.root);
+  }
 }
