@@ -13,12 +13,13 @@ class BinarySearchTree {
   constructor(array = []) {
     this.root = this.buildTree(array);
   }
-
+  
   buildTree(array = []) {
+    // The function fully trusts and expects that all values provided in the array are numbers;
     const deDuplicatedArray = [...new Set(array)];
-    const sortedArray = deDuplicatedArray.toSorted((a, b) => a - b);
+    deDuplicatedArray.sort((a, b) => a - b);
     const start = 0;
-    const end = sortedArray.length - 1;
+    const end = deDuplicatedArray.length - 1;
 
     function recursiveTreeCreation(array = [], start, end) {
       if (end < start) return null;
@@ -32,7 +33,7 @@ class BinarySearchTree {
       return root;
     }
 
-    return recursiveTreeCreation(sortedArray, start, end);
+    return recursiveTreeCreation(deDuplicatedArray, start, end);
   }
   print() {
     function prettyPrint(node, prefix = '', isLeft = true) {
@@ -95,7 +96,7 @@ class BinarySearchTree {
         return;
       }
       if (item.value < node.value) return insertNode(node.left, item);
-      if (item. value > node.value) return insertNode(node.right, item);
+      if (item.value > node.value) return insertNode(node.right, item);
     }
 
     if (!this.root) return;
