@@ -196,6 +196,7 @@ class BinarySearchTree {
     return traverse(this.root);
   }
   height(value) {
+    if (typeof value !== 'number') return undefined;
     
     const max = (firstNum, secondNum) => {
       if (firstNum > secondNum) {
@@ -219,11 +220,11 @@ class BinarySearchTree {
   }
   depth(value) {
     if (typeof value !== 'number') return undefined;
-
+    
     let depthCount = 0;
     // The root node is depth 0, this is my approach
     let node = this.root;
-
+    
     while (node) {
       if (value === node.value) return depthCount;
       depthCount++;
@@ -232,5 +233,29 @@ class BinarySearchTree {
       } else node = node.left;
     }
     return undefined;
+  }
+  isBalanced() {
+    const max = (firstNum, secondNum) => {
+      if (firstNum > secondNum) {
+        return firstNum;
+      } else return secondNum;
+    }
+    
+    const getHeight = (node) => {
+      if (!node) return -1;
+      return 1 + max(getHeight(node.right), getHeight(node.left));
+    }
+    
+    function traverse(node) {
+      if (!node) return true;
+      const rightHeight = getHeight(node.right);
+      const leftHeight = getHeight(node.left);
+      if ((rightHeight - leftHeight > 1) || (leftHeight - rightHeight > 1)) return false;
+      if (!traverse(node.right)) return false;
+      if (!traverse(node.left)) return false;
+      return true;
+    }
+
+    return traverse(this.root);
   }
 }
