@@ -165,10 +165,22 @@ class BinarySearchTree {
     function traverse(node) {
       if (!node) return;
       callback(node.value);
-      traverse(node.left)
-      traverse(node.right)
+      traverse(node.left);
+      traverse(node.right);
     }
 
+    return traverse(this.root);
+  }
+  inOrderForEach(callback) {
+    if (typeof callback !== 'function') throw new Error('A callback is required');
+    
+    function traverse(node) {
+      if (!node) return;
+      traverse(node.left);
+      callback(node.value);
+      traverse(node.right);
+    }
+  
     return traverse(this.root);
   }
 }
