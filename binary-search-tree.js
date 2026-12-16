@@ -1,4 +1,5 @@
 import { LinkedList } from "./linkedlist.js";
+export { BinarySearchTree }
 
 class Node {
   constructor(value, right = null, left = null) {
@@ -140,6 +141,22 @@ class BinarySearchTree {
       } else {
         currentNode = currentNode.right;
       }
+    }
+  }
+  levelOrderForEach(callback) {
+    if (typeof callback !== 'function') throw new Error('A callback is required');
+
+    const queue = new LinkedList();
+    let node = this.root;
+
+    while (node) {
+      // Execute the callback
+      callback(node.value);
+
+      if (node.left) queue.append(node.left.value, node.left.right, node.left.left);
+      if (node.right) queue.append(node.right.value, node.right.right, node.right.left);
+
+      node = queue.pop();
     }
   }
 }
