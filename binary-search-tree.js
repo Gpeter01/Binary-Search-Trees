@@ -48,14 +48,14 @@ class BinarySearchTree {
   includes(value) {
     if (typeof value !== 'number') return false;
 
-    function traverse(node) {
-      if (!node) return false;
+    let node = this.root;
+    while (node) {
       if (value === node.value) return true;
-      if (value < node.value)  return traverse(node.left);
-      if (value > node.value) return traverse(node.right);
+      if (value < node.value)  {
+        node = node.left
+      } else node = node.right;
     }
-    
-    return traverse(this.root);
+    return false;
   }
   insert(value) {
     if (typeof value !== 'number') return;
@@ -65,8 +65,8 @@ class BinarySearchTree {
       return;
     }
 
-    function traverse(node) {
-      if (!node) return;
+    let node = this.root;
+    while (node) {
       if (value === node.value) return;
       if ((value < node.value) && !node.left) {
         node.left = new Node(value);
@@ -76,11 +76,10 @@ class BinarySearchTree {
         node.right = new Node(value);
         return;
       }; 
-      if (value < node.value) return traverse(node.left);
-      if (value > node.value) return traverse(node.right);
+      if (value < node.value) {
+        node = node.left
+      } else node = node.right;
     }
-    
-    return traverse(this.root);
   }
   deleteItem(value) {
     if (typeof value !== 'number') return;
